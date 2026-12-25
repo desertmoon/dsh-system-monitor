@@ -1,0 +1,8 @@
+# Live CPU / memory / disk throughput row plus a network column at the foot of the sidebar.
+# Host half samples the machine and owns /plugins/system-monitor/stats;
+# the browser half polls that same-origin route and renders into
+# sidebar.footer.action.
+- insert:
+    - id: system-monitor
+      name: '@local/dsh-system-monitor'
+      config: {}

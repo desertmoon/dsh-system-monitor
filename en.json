@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "System Monitor",
+    "description": "Live CPU / memory / disk row with a network column for download and upload rates, sampled once a second by the host."
+  }
+}

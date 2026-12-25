@@ -1,0 +1,55 @@
+{
+  "name": "dsh-system-monitor",
+  "version": "0.2.1",
+  "type": "module",
+  "description": "Live CPU / memory / disk / network usage at the foot of the Harness sidebar (macOS, Linux, Windows).",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "macos.js",
+    "windows.js",
+    "screenshots.json"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/desertmoon/dsh-system-monitor.git"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "system-monitor",
+    "sidebar",
+    "cpu",
+    "memory",
+    "gpu"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}
