@@ -157,11 +157,19 @@ window.__ModuleLoader__.load({
 			if (gpu) {
 				gpuTip = [gpu.name];
 				if (gpu.util !== null && gpu.util !== void 0) gpuTip.push(`${t("gpuUtil")}: ${gpu.util}%`);
-				if (gpu.memUsedMB !== null && gpu.memUsedMB !== void 0) gpuTip.push(`${t("vram")}: ${formatGB(gpu.memUsedMB)} / ${formatGB(gpu.memTotalMB)}`);
+				if (snapshot.gpu.approx) gpuTip.push(t("gpuApprox"));
+				if (gpu.curMHz !== null && gpu.curMHz !== void 0) gpuTip.push(`${t("gpuClock")}: ${gpu.curMHz} / ${gpu.maxMHz} MHz`);
+				if (gpu.memUsedMB !== null && gpu.memTotalMB !== null && gpu.memTotalMB !== void 0) gpuTip.push(`${t("vram")}: ${formatGB(gpu.memUsedMB)} / ${formatGB(gpu.memTotalMB)}`);
 				if (gpu.tempC !== null && gpu.tempC !== void 0) gpuTip.push(`${t("gpuTemp")}: ${gpu.tempC}°C`);
+				gpuTip.push(`${t("source")}: ${snapshot.gpu.source}`);
 			}
 			let vramTip = t("noGpu");
-			if (gpu && gpu.memTotalMB) vramTip = [`${t("vram")}: ${formatGB(gpu.memUsedMB)} / ${formatGB(gpu.memTotalMB)}`, gpu.name].join("\n");
+			if (gpu && gpu.memTotalMB) {
+				const vramLines = [`${t("vram")}: ${formatGB(gpu.memUsedMB)} / ${formatGB(gpu.memTotalMB)}`, gpu.name];
+				if (snapshot.gpu.source === "intel-gem") vramLines.push(t("vramSharedNote"));
+				if (snapshot.gpu.source === "ioreg") vramLines.push(t("vramAppleNote"));
+				vramTip = vramLines.join("\n");
+			}
 			let diskTip = t("noDisk");
 			if (disk) {
 				diskTip = [
@@ -225,6 +233,7 @@ window.__ModuleLoader__.load({
 			const offline = state.status === "offline";
 			const netInfo = snapshot ? snapshot.net : null;
 			const gpuInfo = snapshot && snapshot.gpu ? snapshot.gpu.primary : null;
+			const gpuApprox = snapshot && snapshot.gpu ? Boolean(snapshot.gpu.approx) : false;
 			const gpuPct = gpuInfo ? gpuInfo.util : null;
 			const vramPct = gpuInfo ? gpuInfo.memPct : null;
 			const chip = (c) => h(Chip, {
@@ -240,7 +249,7 @@ window.__ModuleLoader__.load({
 			const stack = [
 				{ key: "cpu", label: t("cpu"), pct: cpu, tooltip: tips.cpu },
 				{ key: "mem", label: t("mem"), pct: mem, tooltip: tips.mem },
-				{ key: "gpu", label: t("gpu"), pct: gpuPct, tooltip: tips.gpu },
+				{ key: "gpu", label: t("gpu"), pct: gpuPct, approx: gpuApprox, tooltip: tips.gpu },
 				{ key: "vram", label: t("vram"), pct: vramPct, tooltip: tips.vram }
 			];
 			return h("div", {
@@ -277,7 +286,11 @@ window.__ModuleLoader__.load({
 						vram: "显存",
 						gpuUtil: "占用",
 						gpuTemp: "GPU 温度",
-						noGpu: "未检测到 NVIDIA GPU",
+						gpuApprox: "近似值：渲染频率比值，非真实占用率",
+						gpuClock: "频率",
+						vramSharedNote: "核显共享内存口径：已用=GEM 分配对象，总量=GEM 可分配 RAM + Stolen 保留区",
+						vramAppleNote: "Apple GPU 统一内存口径：已用=GPU 当前占用的系统内存，总量=GPU 可分配上限",
+						noGpu: "未检测到可用 GPU 计数器",
 						load: "负载",
 						temp: "温度",
 						memUsed: "已用",
@@ -302,7 +315,10 @@ window.__ModuleLoader__.load({
 						vram: "VRAM",
 						gpuUtil: "Usage",
 						gpuTemp: "GPU temp",
-						noGpu: "No NVIDIA GPU detected",
+						gpuApprox: "Approximation: render-clock ratio, not true utilization",
+						gpuClock: "Clock",
+						vramAppleNote: "Apple GPU unified memory: used = system memory in use by the GPU, total = GPU-allocatable limit",
+						noGpu: "No GPU counter detected",
 						load: "Load",
 						temp: "Temp",
 						memUsed: "Used",
