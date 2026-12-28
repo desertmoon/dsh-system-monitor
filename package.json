@@ -1,6 +1,6 @@
 {
   "name": "dsh-harness-system-monitor",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "type": "module",
   "description": "Live CPU / memory / disk / network usage at the foot of the Harness sidebar (macOS, Linux, Windows).",
   "exports": {

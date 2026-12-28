@@ -4,5 +4,5 @@
 # sidebar.footer.action.
 - insert:
     - id: system-monitor
-      name: '@local/dsh-system-monitor'
+      name: 'dsh-harness-system-monitor'
       config: {}
