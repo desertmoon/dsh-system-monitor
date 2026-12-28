@@ -1,5 +1,5 @@
 /**
- * Browser half of @local/dsh-system-monitor.
+ * Browser half of dsh-harness-system-monitor.
  *
  * Registers one compact live-usage row into `sidebar.footer.action` (the
  * foot of the left column, beside Settings): CPU and MEM on their own rows
@@ -10,7 +10,7 @@
  * unmounting removes them.
  */
 window.__ModuleLoader__.load({
-	id: "@local/dsh-system-monitor",
+	id: "dsh-harness-system-monitor",
 	factory(require) {
 		const React = require("react");
 		const h = React.createElement;

@@ -1,5 +1,5 @@
 /**
- * Host half of @local/dsh-system-monitor.
+ * Host half of dsh-harness-system-monitor.
  *
  * Samples the machine every `intervalMs` (default 1000):
  *  - CPU:     /proc/stat jiffies deltas (aggregate + per-core), /proc/loadavg,

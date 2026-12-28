@@ -1,5 +1,5 @@
 /**
- * macOS fallbacks for @local/dsh-system-monitor.
+ * macOS fallbacks for dsh-harness-system-monitor.
  *
  * The Host half was written for Linux (/proc, /sys). On Darwin those reads
  * come back empty, so this module supplies the same shapes from Node's os

@@ -1,4 +1,4 @@
-# @local/dsh-system-monitor
+# dsh-harness-system-monitor
 
 左侧栏底部（Settings 旁）实时显示 **CPU / GPU / 内存 / 磁盘读写** 并并列一列 **网络下载/上传速率** 的 Harness 插件。
 
@@ -17,7 +17,7 @@
 
 ```yaml
 - id: system-monitor
-  name: '@local/dsh-system-monitor'
+  name: 'dsh-harness-system-monitor'
   config:
     intervalMs: 1000   # 250–60000，采样间隔
     disk: auto         # auto | off

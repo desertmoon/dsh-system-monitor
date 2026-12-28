@@ -1,5 +1,5 @@
 /**
- * Windows fallbacks for @local/dsh-system-monitor.
+ * Windows fallbacks for dsh-harness-system-monitor.
  *
  * Windows has no /proc, no ioreg and no vm_stat, so:
  *  - Memory: os.totalmem()/os.freemem() (freemem is "available" on Windows).
